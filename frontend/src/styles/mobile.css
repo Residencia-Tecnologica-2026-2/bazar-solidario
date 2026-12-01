@@ -154,12 +154,9 @@ main > section {
   margin-top: 28px;
 }
 .welcome {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
   margin-bottom: 21px;
 }
-.welcome > div > p {
+.welcome > p {
   font-size: 9px;
   letter-spacing: 1.8px;
   color: var(--color-text-secondary);
@@ -171,15 +168,6 @@ main > section {
 }
 .welcome h1 em {
   color: var(--color-secondary);
-}
-.avatar {
-  background: var(--color-lavender-tint);
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  margin-top: 19px;
 }
 .search-field {
   height: 49px;

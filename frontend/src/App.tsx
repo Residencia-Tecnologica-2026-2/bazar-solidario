@@ -423,17 +423,12 @@ export default function App() {
     return (
       <>
         <div className="welcome">
-          <div>
-            <p>QUE BOM TER VOCÊ AQUI</p>
-            <h1>
-              Seu próximo achado
-              <br />
-              tem <em>propósito.</em>
-            </h1>
-          </div>
-          <Link className="avatar" to="/perfil" aria-label="Abrir perfil">
-            <UserRound size={23} />
-          </Link>
+          <p>QUE BOM TER VOCÊ AQUI</p>
+          <h1>
+            Seu próximo achado
+            <br />
+            tem <em>propósito.</em>
+          </h1>
         </div>
         <Link className="search-field" to="/catalogo">
           <Search size={19} />
@@ -1172,7 +1167,7 @@ export default function App() {
         <a className="skip-link" href="#conteudo">
           Ir para o conteúdo
         </a>
-        <header className="app-header">
+        <header className={location.pathname === "/" ? "app-header app-header--home" : "app-header"}>
           {location.pathname === "/" ? (
             <Link className="brand" to="/" aria-label={`${brand.name} início`}>
               <Brand />

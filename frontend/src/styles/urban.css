@@ -22,7 +22,6 @@
 .categories a:active svg{transform:rotate(-5deg)}
 .btn.aqua{background:var(--brand-peach);color:var(--brand-brown);font-weight:650}
 .btn.aqua:hover{background:var(--brand-orange);color:var(--brand-brown)}
-.avatar{background:var(--color-lavender-tint);color:var(--brand-brown)}
 .favorite.selected{background:var(--brand-peach);color:var(--brand-brown)}
 .favorite,.product-bottom>button{min-width:44px;min-height:44px}
 .bottom-nav a.active>span{background:var(--brand-peach);color:var(--brand-brown)}
@@ -36,6 +35,18 @@
 /* Identidade compacta aprovada: símbolo + escrita e categorias vivas. */
 .brand-logo{display:block;width:112px;height:72px;object-fit:contain;object-position:left center}
 .app-header{height:var(--header-h);padding-top:12px;padding-bottom:12px}.brand{min-height:72px}
+.app-header--home {
+  background: #fffdfa;
+  border-bottom: 1px solid #cfc3b5;
+  box-shadow: 0 5px 14px rgb(64 41 30 / .06);
+}
+.app-header--home .header-bag {
+  background: #f7f2eb;
+  border-color: #ded2c5;
+}
+.app-header--home .header-bag:hover {
+  background: #efe5da;
+}
 .categories>a>span{background:#1BC2B1;color:#004a58}
 .categories>a:nth-child(2)>span{background:#FF9B5A;color:#004a58}
 .categories>a:nth-child(3)>span{background:var(--brand-orange);color:#004a58}
