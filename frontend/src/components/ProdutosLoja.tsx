@@ -206,6 +206,7 @@ export function ProdutosLoja() {
         <p>
           Publique fotos e informações e controle o que aparece no catálogo.
         </p>
+        <Link className="text-button" to="/loja/qr">QR do meu brechó</Link>
         <Link className="text-button" to="/pecas-das-lojas">
           Ver catálogo publicado <ArrowRight size={16} />
         </Link>

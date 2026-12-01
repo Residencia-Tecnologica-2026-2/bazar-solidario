@@ -121,6 +121,14 @@ public class AnuncioService {
         return PageResponse.de(anuncioRepository.findAll(spec, pageable).map(AnuncioResponse::de));
     }
 
+    @Transactional(readOnly = true)
+    public PageResponse<AnuncioResponse> listarCatalogoDaLoja(Long vendedorId, Pageable pageable) {
+        Specification<Anuncio> filtro = AnuncioSpecs.comStatus(StatusAnuncio.ATIVO)
+                .and(AnuncioSpecs.doVendedor(vendedorId))
+                .and(AnuncioSpecs.emEstoque());
+        return PageResponse.de(anuncioRepository.findAll(filtro, pageable).map(AnuncioResponse::de));
+    }
+
     /** Todos os anúncios do usuário, inclusive os INATIVOS. */
     @Transactional(readOnly = true)
     public PageResponse<AnuncioResponse> listarDoUsuario(Usuario usuario, Pageable pageable) {

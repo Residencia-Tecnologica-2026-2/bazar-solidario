@@ -101,3 +101,32 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+
+.brecho-qr-entry { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 14px 16px; margin-top: 12px; border: 1px solid var(--color-primary); border-radius: 14px; text-decoration: none; }
+.brecho-qr-entry strong, .brecho-qr-entry small { display: block; }
+.brecho-qr-entry small { color: var(--color-text-secondary); }
+.brecho-qr-entry:hover { background: #e0eeec; }
+.brecho-qr { max-width: 960px; margin-inline: auto; padding: clamp(20px, 4vw, 48px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, 320px); grid-template-areas: "intro ticket" "share ticket"; align-items: center; gap: 24px clamp(24px, 5vw, 64px); border: 1px solid #d5e3df; border-radius: 24px; background: #f9f7f1; }
+.brecho-qr-intro { grid-area: intro; align-self: end; display: grid; gap: 10px; }
+.brecho-qr-intro p:last-child { max-width: 38ch; }
+.brecho-qr-ticket { grid-area: ticket; display: grid; justify-items: center; gap: 10px; margin: 0; padding: 20px; border-radius: 18px; background: #005365; color: #fff6e0; text-align: center; }
+.brecho-qr-ticket figcaption { display: grid; gap: 2px; overflow-wrap: anywhere; }
+.brecho-qr-ticket figcaption span { color: #ffc18f; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.brecho-qr-ticket figcaption strong { font-size: 1.06rem; line-height: 1.25; }
+.brecho-qr-ticket svg { display: block; width: min(100%, 206px); height: auto; border-radius: 8px; }
+.brecho-qr-ticket p { font-size: .8rem; }
+.brecho-qr-share { grid-area: share; align-self: start; min-width: 0; }
+.brecho-qr-share label { display: block; margin-bottom: 6px; font-size: .85rem; font-weight: 700; }
+.brecho-qr-link { display: flex; align-items: stretch; border: 1px solid #b9ceca; border-radius: 10px; background: white; }
+.brecho-url { width: 100%; min-width: 0; border: 0; border-radius: 10px; padding: 10px; background: transparent; color: var(--color-primary); font: inherit; font-size: .83rem; }
+.brecho-qr-copy { display: grid; place-items: center; flex: 0 0 44px; min-height: 44px; border: 0; border-left: 1px solid #b9ceca; border-radius: 0 9px 9px 0; color: var(--color-primary); background: transparent; cursor: pointer; }
+.brecho-qr-copy:hover { background: #e0eeec; }
+.brecho-qr-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; margin-top: 12px; }
+.brecho-qr-preview { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 700; }
+.brecho-qr-feedback { margin-top: 8px; font-size: .85rem; }
+.brecho-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 16px; }
+.brecho-logo { width: 64px; height: 64px; object-fit: contain; border-radius: 12px; }
+@media (max-width: 680px) {
+  .brecho-qr { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "ticket" "share"; gap: 16px; }
+  .brecho-qr-ticket svg { width: min(100%, 180px); }
+}

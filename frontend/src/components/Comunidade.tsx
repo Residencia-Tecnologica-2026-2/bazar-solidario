@@ -87,6 +87,7 @@ export function Comunidade({
                 />
               )}
               <h2>{l.nome}</h2>
+              <Link className="text-button" to={"/brechos/" + l.id}>Ver catálogo</Link>
               <p>{l.descricao || "Brechó cadastrado na comunidade ISAC."}</p>
               <p>{l.endereco || "Endereço a combinar com o brechó"}</p>
               {l.whatsapp && /^\d{10,13}$/.test(l.whatsapp) && (

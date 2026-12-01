@@ -67,7 +67,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/pedidos").hasRole("CLIENTE")
                         .requestMatchers("/pedidos/**", "/pedidos").hasAnyRole("CLIENTE", "LOJA")
                         .requestMatchers(HttpMethod.GET, "/lojas/me").hasRole("LOJA")
-                        .requestMatchers(HttpMethod.GET, "/anuncios", "/anuncios/*", "/categorias", "/lojas", "/lojas/*").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/anuncios", "/anuncios/*", "/categorias", "/lojas", "/lojas/*", "/lojas/*/catalogo").permitAll()
                         .requestMatchers(HttpMethod.POST, "/anuncios").hasRole("LOJA")
                         .requestMatchers(HttpMethod.PUT, "/anuncios/*").hasRole("LOJA")
                         .requestMatchers(HttpMethod.PATCH, "/anuncios/*/vendido").hasRole("LOJA")

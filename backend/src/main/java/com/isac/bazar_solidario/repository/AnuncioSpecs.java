@@ -22,6 +22,14 @@ public final class AnuncioSpecs {
         return (root, query, cb) -> cb.like(cb.lower(root.<String>get("titulo")), padrao, '\\');
     }
 
+    public static Specification<Anuncio> emEstoque() {
+        return (root, query, cb) -> cb.greaterThan(root.<Integer>get("estoque"), 0);
+    }
+
+    public static Specification<Anuncio> doVendedor(Long vendedorId) {
+        return (root, query, cb) -> cb.equal(root.get("vendedor").get("id"), vendedorId);
+    }
+
     public static Specification<Anuncio> daCategoria(Long categoriaId) {
         return (root, query, cb) -> cb.equal(root.get("categoria").get("id"), categoriaId);
     }

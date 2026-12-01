@@ -1,4 +1,4 @@
-import { X } from "lucide-react";
+import { QrCode, X } from "lucide-react";
 import { Apresentacao, CHAVE_APRESENTACAO } from "./components/Apresentacao";
 import {
   Heart,
@@ -58,6 +58,7 @@ import { Login } from "./components/Login";
 import { ProdutosLoja } from "./components/ProdutosLoja";
 import { Pedidos } from "./components/Pedidos";
 import { Integracoes } from "./components/Integracoes";
+import { CatalogoBrecho, QrBrecho } from "./components/QrBrecho";
 import { api, fotoAnuncio, type Anuncio } from "./services/anuncios";
 import { Comunidade } from "./components/Comunidade";
 import { Pagamento } from "./components/Pagamento";
@@ -1059,6 +1060,13 @@ export default function App() {
             <ArrowRight size={18} />
           </Link>
         )}
+        {isLoja && (
+          <Link className="brecho-qr-entry" to="/loja/qr">
+            <QrCode size={24} aria-hidden />
+            <span><strong>QR do meu brechó</strong><small>Compartilhe o catálogo público da sua loja</small></span>
+            <ArrowRight size={20} aria-hidden />
+          </Link>
+        )}
         <Link className="text-button shop-public-entry" to="/pecas-das-lojas">
           Ver peças publicadas pelos brechós <ArrowRight size={16} />
         </Link>
@@ -1242,6 +1250,7 @@ export default function App() {
             <Route path="/como-funciona" element={<About />} />
             <Route path="/ongs" element={<Partners ngo />} />
             <Route path="/brechos" element={<Comunidade tipo="lojas" />} />
+            <Route path="/brechos/:id" element={<CatalogoBrecho />} />
             <Route
               path="/vender"
               element={
@@ -1269,6 +1278,7 @@ export default function App() {
             />
             <Route path="/cadastro" element={<Cadastro />} />
             <Route path="/login" element={<Login />} />
+            <Route path="/loja/qr" element={<QrBrecho />} />
             <Route path="/loja/produtos" element={<ProdutosLoja />} />
             <Route path="/loja/integracoes" element={<Integracoes />} />
             <Route
